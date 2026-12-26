@@ -9,6 +9,7 @@ on:
 permissions:
   contents: write
   pages: write
+  administration: write
 
 jobs:
   publish:
@@ -31,6 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       pages: write
+      administration: write
       contents: read
     steps:
       - name: Configure Pages source (gh-pages / root)
