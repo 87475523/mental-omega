@@ -26,7 +26,12 @@ python3 -m http.server 8765
 
 **https://87475523.github.io/mental-omega/**
 
-首次启用请在 GitHub 仓库 **Settings → Pages → Build and deployment** 中选择 **GitHub Actions** 作为来源；之后每次 `git push` 会自动更新网站。仓库若为私有，页面仍可对外公开访问，但源码仅你自己可见（取决于账号类型与仓库权限）。
+首次启用请打开仓库 **Settings → Pages**：
+
+1. **Build and deployment → Source** 选 **Deploy from a branch**
+2. **Branch** 选 **gh-pages**，文件夹选 **/ (root)**，保存
+
+（`main` 推送后会由 GitHub Actions 自动更新 `gh-pages` 分支内容。）仓库若为私有，页面仍可对外公开访问，但源码权限取决于你的账号与仓库设置。
 
 若暂时不想部署、只想让别人看一下本机正在跑的预览，可使用内网穿透（需本机保持 `http.server` 运行），例如：
 
