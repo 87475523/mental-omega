@@ -1,3 +1,4 @@
+import { initBgm } from "./bgm.js";
 import {
   FACTION_LEGEND,
   factionBackgroundUrl,
@@ -801,6 +802,7 @@ function initTheme() {
 
 async function boot() {
   initTheme();
+  initBgm();
   preloadFactionBackgrounds();
   try {
     const res = await fetch("data/units.json");

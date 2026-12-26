@@ -37,13 +37,36 @@
             autocomplete="off"
           />
         </div>
-        <div class="theme-switch" role="group" aria-label="界面风格">
-          <button type="button" class="theme-switch__btn active" data-theme-set="mental" title="心灵终结">
-            心灵
-          </button>
-          <button type="button" class="theme-switch__btn" data-theme-set="walkernet" title="焚风沃克网">
-            沃克网
-          </button>
+        <div class="topbar-tools">
+          <div class="bgm-control" role="group" aria-label="背景音乐">
+            <button
+              type="button"
+              id="bgm-toggle"
+              class="bgm-toggle"
+              aria-pressed="false"
+              title="播放：THE LAST LINE OF DEFENCE · World Beyond"
+            >
+              <span class="bgm-toggle__icon" aria-hidden="true">♪</span>
+              <span class="bgm-toggle__label">音乐</span>
+            </button>
+            <input
+              type="range"
+              id="bgm-volume"
+              class="bgm-volume"
+              min="0"
+              max="100"
+              value="42"
+              aria-label="音乐音量"
+            />
+          </div>
+          <div class="theme-switch" role="group" aria-label="界面风格">
+            <button type="button" class="theme-switch__btn active" data-theme-set="mental" title="心灵终结">
+              心灵
+            </button>
+            <button type="button" class="theme-switch__btn" data-theme-set="walkernet" title="焚风沃克网">
+              沃克网
+            </button>
+          </div>
         </div>
       </header>
 
@@ -145,6 +168,8 @@
       <pre><code>cd "心灵终结" && python3 -m http.server 8765</code></pre>
       <p>然后在浏览器打开 <code>http://localhost:8765</code></p>
     </div>
+
+    <audio id="bgm-audio" preload="metadata"></audio>
 
     <script src="assets/js/app.js" type="module"></script>
   </body>

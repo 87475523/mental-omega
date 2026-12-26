@@ -20,6 +20,36 @@ python3 -m http.server 8765
 
 浏览器打开：**http://localhost:8765**
 
+## 公开访问（互联网上的地址）
+
+本仓库已配置 **GitHub Pages**：推送到 `main` 后，任何人可在浏览器打开：
+
+**https://87475523.github.io/mental-omega/**
+
+首次启用请在 GitHub 仓库 **Settings → Pages → Build and deployment** 中选择 **GitHub Actions** 作为来源；之后每次 `git push` 会自动更新网站。仓库若为私有，页面仍可对外公开访问，但源码仅你自己可见（取决于账号类型与仓库权限）。
+
+若暂时不想部署、只想让别人看一下本机正在跑的预览，可使用内网穿透（需本机保持 `http.server` 运行），例如：
+
+```bash
+# 安装 cloudflared 后
+cloudflared tunnel --url http://127.0.0.1:8765
+```
+
+终端会打印一条 `*.trycloudflare.com` 临时公网链接（关闭进程后失效）。
+
+## 背景音乐
+
+顶栏 **「音乐」** 按钮可播放焚风主题曲 **World Beyond - THE LAST LINE OF DEFENCE**（循环、可调节音量，设置会保存在浏览器本地）。
+
+音频文件路径：`assets/audio/the-last-line-of-defence.mp3`。若缺失，可执行：
+
+```bash
+pip install yt-dlp
+python3 scripts/fetch_bgm.py
+```
+
+曲源：[B 站官方 MV](https://www.bilibili.com/video/BV1c2421c76Y/)（版权归原权利人所有，仅供个人学习交流）。
+
 ## 更新数据
 
 若官网有修订，可重新抓取：

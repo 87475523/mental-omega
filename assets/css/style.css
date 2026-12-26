@@ -337,6 +337,89 @@ a:hover {
     0 0 24px rgba(var(--glow-deep-rgb), 0.28);
 }
 
+.topbar-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.bgm-control {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.35rem 0.2rem 0.2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: rgba(0, 0, 0, 0.35);
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+.bgm-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.55rem;
+  border: none;
+  border-radius: calc(var(--radius) - 2px);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-hud);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    box-shadow 0.15s;
+}
+
+.bgm-toggle:hover {
+  color: var(--text);
+  background: var(--chip-hover-bg);
+}
+
+.bgm-toggle.is-playing {
+  color: var(--bg);
+  background: linear-gradient(135deg, var(--psi), var(--psi-deep));
+  box-shadow: 0 0 16px rgba(var(--glow-deep-rgb), 0.35);
+}
+
+.bgm-toggle--hint {
+  animation: bgm-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes bgm-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(var(--glow-rgb), 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(var(--glow-rgb), 0.12);
+  }
+}
+
+.bgm-toggle__icon {
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.bgm-volume {
+  width: 4.5rem;
+  height: 4px;
+  accent-color: var(--psi);
+  cursor: pointer;
+}
+
+html[data-theme="walkernet"] .bgm-toggle.is-playing {
+  color: #022c22;
+}
+
+html[data-theme="walkernet"] .bgm-volume {
+  accent-color: rgba(var(--glow-rgb), 1);
+}
+
 .theme-switch {
   display: flex;
   flex-shrink: 0;
