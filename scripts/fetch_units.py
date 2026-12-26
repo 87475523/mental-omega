@@ -472,7 +472,7 @@ def main() -> None:
     apply_role_normalization(all_units)
 
     meta = {
-        "version": "3.3.6",
+        "version": "3.3.6.1",
         "title": "心灵终结单位图鉴",
         "source": "https://mentalomega.com/ch/",
         "fetchedAt": __import__("datetime").datetime.now().isoformat(timespec="seconds"),

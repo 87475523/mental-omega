@@ -1,6 +1,6 @@
 # 心灵终结单位图鉴
 
-本地可运行的 **Mental Omega（心灵终结）** 单位百科，数据来自 [mentalomega.com 中文官网](https://mentalomega.com/ch/) 的步兵与载具页面（约 3.3.6 版本内容）。
+本地可运行的 **Mental Omega（心灵终结）** 单位百科，数据来自 [mentalomega.com 中文官网](https://mentalomega.com/ch/) 的步兵与载具页面（版本 **3.3.6.1**）。
 
 ## 功能
 
