@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.Python
+.cursor/
+.claude/
+.DS_Store
+*.swp

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="mental">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>心灵终结单位图鉴 · Mental Omega</title>
+    <link rel="icon" href="assets/img/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Orbitron:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app" class="app hidden">
+      <header class="topbar">
+        <div class="brand">
+          <img
+            class="brand-logo"
+            src="assets/img/mo3logo.png"
+            width="220"
+            height="48"
+            alt="Mental Omega 心灵终结"
+          />
+          <div>
+            <h1>单位图鉴</h1>
+            <p class="meta" id="data-meta">加载中…</p>
+          </div>
+        </div>
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="search"
+            placeholder="搜索单位名称、武器、作用…"
+            autocomplete="off"
+          />
+        </div>
+        <div class="theme-switch" role="group" aria-label="界面风格">
+          <button type="button" class="theme-switch__btn active" data-theme-set="mental" title="心灵终结">
+            心灵
+          </button>
+          <button type="button" class="theme-switch__btn" data-theme-set="walkernet" title="焚风沃克网">
+            沃克网
+          </button>
+        </div>
+      </header>
+
+      <aside class="filters" id="filters">
+        <section>
+          <h2>阵营</h2>
+          <div class="chip-group" data-filter="faction"></div>
+        </section>
+        <section id="subfaction-section" class="hidden" aria-hidden="true">
+          <h2>子阵营</h2>
+          <div class="chip-group" id="subfaction-chips" data-filter="subfaction"></div>
+        </section>
+        <nav class="faction-legend" id="faction-legend" aria-label="阵营与缩写对照"></nav>
+        <section>
+          <h2>种类</h2>
+          <div class="chip-group" id="kind-chips"></div>
+        </section>
+        <section id="building-type-section" class="hidden" aria-hidden="true">
+          <h2>建筑分类</h2>
+          <div class="chip-group chip-group--nested" id="building-type-chips"></div>
+        </section>
+        <section id="combat-branch-section" class="hidden" aria-hidden="true">
+          <h2>作战分类</h2>
+          <div class="chip-group chip-group--nested" id="combat-branch-chips"></div>
+        </section>
+        <section id="combat-role-section" class="hidden" aria-hidden="true">
+          <h2 id="combat-role-heading">陆军分类</h2>
+          <div class="chip-group chip-group--nested" id="combat-role-chips"></div>
+        </section>
+        <section>
+          <h2>科技等级</h2>
+          <div class="chip-group" data-filter="tier"></div>
+        </section>
+        <section>
+          <h2>排序</h2>
+          <select id="sort">
+            <option value="name">名称</option>
+            <option value="cost-asc">造价 ↑</option>
+            <option value="cost-desc">造价 ↓</option>
+            <option value="hp-desc">耐久 ↓</option>
+          </select>
+        </section>
+        <p class="source">
+          数据来自
+          <a href="https://mentalomega.com/ch/" target="_blank" rel="noopener"
+            >mentalomega.com 官网</a
+          >
+          ，仅供学习交流。
+        </p>
+      </aside>
+
+      <main class="main">
+        <p class="result-count" id="result-count"></p>
+        <div class="grid" id="unit-grid"></div>
+        <p class="empty hidden" id="empty">没有匹配的单位，试试调整筛选条件。</p>
+      </main>
+
+      <footer class="volk-status" id="volk-status" aria-hidden="true">
+        <span class="volk-status__led" aria-hidden="true"></span>
+        <span class="volk-status__label" id="volk-status-text">READY</span>
+        <span class="volk-status__dim" id="volk-status-meta">LOAD_UNIT_DB</span>
+        <span class="volk-status__spacer"></span>
+        <span class="volk-status__dim" id="volk-filtered">FILTER:ALL</span>
+        <span class="volk-status__dim volk-status__clock" id="volk-clock">00:00:00</span>
+      </footer>
+
+      <dialog id="detail-dialog" class="detail-dialog">
+        <article id="detail-panel">
+          <div class="detail-flag-bg" id="detail-flag-bg" aria-hidden="true"></div>
+          <div class="detail-flag-shade" aria-hidden="true"></div>
+          <button type="button" class="dialog-close" id="dialog-close" aria-label="关闭">×</button>
+          <header class="detail-head">
+            <div class="detail-visual">
+              <img id="detail-image" class="detail-image hidden" alt="" loading="lazy" />
+              <img id="detail-cameo" class="detail-cameo hidden" alt="" loading="lazy" />
+            </div>
+            <div class="detail-titles">
+              <span class="faction-badge" id="detail-faction"></span>
+              <h2 id="detail-name"></h2>
+              <p class="detail-sub" id="detail-sub"></p>
+            </div>
+          </header>
+          <dl class="stat-grid" id="detail-stats"></dl>
+          <section class="detail-section">
+            <h3>背景</h3>
+            <p id="detail-desc"></p>
+          </section>
+          <section class="detail-section" id="traits-section">
+            <h3>附加信息</h3>
+            <ul id="detail-traits"></ul>
+          </section>
+        </article>
+      </dialog>
+    </div>
+
+    <div id="boot-error" class="boot-error hidden">
+      <h2>无法加载数据</h2>
+      <p>请在本机启动 HTTP 服务后访问（浏览器禁止直接打开本地 JSON）：</p>
+      <pre><code>cd "心灵终结" && python3 -m http.server 8765</code></pre>
+      <p>然后在浏览器打开 <code>http://localhost:8765</code></p>
+    </div>
+
+    <script src="assets/js/app.js" type="module"></script>
+  </body>
+</html>
