@@ -805,7 +805,7 @@ async function boot() {
   initBgm();
   preloadFactionBackgrounds();
   try {
-    const res = await fetch("data/units.json");
+    const res = await fetch("data/units.json", { cache: "no-store" });
     if (!res.ok) throw new Error(res.statusText);
     const data = await res.json();
     state.units = data.units || [];
