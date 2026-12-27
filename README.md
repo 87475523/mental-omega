@@ -85,7 +85,11 @@ python3 scripts/merge_structures.py
 
 科技等级根据官网「训练/生产前提」与史诗单位特性自动推断：T1 基础兵营/工厂，T2 二级科技建筑，T3 实验室/枢纽组件/英雄等，T4 百夫长、M.A.D.M.A.N. 等史诗单位。
 
-战役专属单位（如 **悖论引擎**）由 `scripts/add_special_units.py` 维护，资料来自 [Mental Omega Wiki](https://moapyr.miraheze.org/wiki/%E6%82%96%E8%AE%BA%E5%BC%95%E6%93%8E)。
+战役专属单位（悖论引擎、冥府守护者、超级天启坦克等）由 `scripts/add_special_units.py` 维护，资料来自 [Mental Omega Wiki](https://moapyr.miraheze.org/wiki/)。图鉴中归属 **大阵营通用**，科技筛选含 **「战役」** 档位。
+
+```bash
+python3 scripts/add_special_units.py
+```
 
 ## 说明
 

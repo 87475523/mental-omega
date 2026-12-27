@@ -80,7 +80,7 @@ def infer_tier(unit: dict) -> int | None:
     category = unit.get("category", "")
 
     if category == "campaign":
-        return 4
+        return None
 
     if category == "superweapon":
         return 3
