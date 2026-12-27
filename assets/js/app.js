@@ -77,7 +77,7 @@ const TIER_BAND_DISPLAY = {
 
 /** 子阵营展示顺序（其余名称按数据中出现顺序追加） */
 const SUBFACTION_ORDER = {
-  allied: ["美利坚合众国", "欧洲联盟", "太平洋阵线", "同盟国联军"],
+  allied: ["美利坚合众国", "欧洲联盟", "太平洋阵线"],
   soviet: ["苏维埃俄罗斯", "拉丁同盟", "中国"],
   epsilon: ["心灵军团", "天蝎组织", "总部守卫"],
   foehn: ["狂鲨先锋", "科洛尼亚侧翼", "最后堡垒"],
@@ -800,7 +800,19 @@ function initTheme() {
   });
 }
 
+function showBootError(extra) {
+  const hint = document.getElementById("boot-error-hint");
+  if (hint && extra) {
+    hint.innerHTML = `${extra} ${hint.innerHTML}`;
+  }
+  $("#app")?.classList.add("hidden");
+  $("#boot-error")?.classList.remove("hidden");
+}
+
 async function boot() {
+  if (location.protocol === "file:") {
+    return;
+  }
   initTheme();
   initBgm();
   preloadFactionBackgrounds();
@@ -832,7 +844,11 @@ async function boot() {
     render();
   } catch (err) {
     console.error(err);
-    $("#boot-error").classList.remove("hidden");
+    const onHttp = location.protocol === "http:" || location.protocol === "https:";
+    const extra = onHttp
+      ? `加载失败（${err && err.message ? err.message : "未知错误"}）。请确认已运行 <code>./scripts/serve.sh</code>，且地址为 <code>http://127.0.0.1:8765/</code>，不是文件夹里的 index.html。`
+      : "";
+    showBootError(extra);
   }
 }
 

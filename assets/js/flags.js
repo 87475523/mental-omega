@@ -1,4 +1,4 @@
-/** 四大阵营通用徽标（无子阵营单位 / 同盟国联军） */
+/** 四大阵营通用徽标（无子阵营单位） */
 const FACTION_LOGO_FILE = {
   allied: "logo_allied.png",
   soviet: "logo_soviet.png",
@@ -28,7 +28,7 @@ const SUBFACTION_LOGO_BASE = "assets/img/subfactions/";
 /** 顶栏同款官方标识，用于中立建筑背景与图标 */
 export const MO_OFFICIAL_LOGO = "assets/img/mo3logo.png";
 
-/** 侧栏对照表：四大阵营 + 十三子阵营（含同盟国联军）及缩写 */
+/** 侧栏对照表：四大阵营 + 十二子阵营及缩写 */
 export const FACTION_LEGEND = [
   {
     id: "allied",
@@ -38,7 +38,6 @@ export const FACTION_LEGEND = [
       { name: "美利坚合众国", abbr: "USA" },
       { name: "欧洲联盟", abbr: "EA" },
       { name: "太平洋阵线", abbr: "PF" },
-      { name: "同盟国联军", abbr: "CoA", useFactionLogo: true },
     ],
   },
   {

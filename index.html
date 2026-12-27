@@ -163,14 +163,46 @@
     </div>
 
     <div id="boot-error" class="boot-error hidden">
-      <h2>无法加载数据</h2>
-      <p>请在本机启动 HTTP 服务后访问（浏览器禁止直接打开本地 JSON）：</p>
-      <pre><code>cd "心灵终结" && python3 -m http.server 8765</code></pre>
-      <p>然后在浏览器打开 <code>http://localhost:8765</code></p>
+      <h2>无法加载图鉴数据</h2>
+      <p id="boot-error-hint">
+        这不是「没网」：浏览器<strong>不允许</strong>用双击文件的方式读取本地的
+        <code>data/units.json</code>，必须先在本机开一个很小的 HTTP 服务。
+      </p>
+      <p>在项目文件夹执行（任选一）：</p>
+      <pre><code>./scripts/serve.sh</code></pre>
+      <pre><code>cd "/home/hmx/桌面/心灵终结" && python3 -m http.server 8765 --bind 127.0.0.1</code></pre>
+      <p>然后用浏览器打开（不要用 file://）：<code>http://127.0.0.1:8765/</code></p>
+      <p class="boot-error-alt">
+        有互联网时也可直接用在线版：
+        <a href="https://87475523.github.io/mental-omega/">github.io 图鉴</a>
+      </p>
     </div>
 
     <audio id="bgm-audio" preload="metadata"></audio>
 
+    <script>
+      (function () {
+        if (location.protocol !== "file:") return;
+        function showFileHint() {
+          var app = document.getElementById("app");
+          var err = document.getElementById("boot-error");
+          var hint = document.getElementById("boot-error-hint");
+          if (app) app.classList.add("hidden");
+          if (err) err.classList.remove("hidden");
+          if (hint) {
+            hint.innerHTML =
+              "你正在用<strong>直接打开文件</strong>的方式浏览（地址栏以 <code>file://</code> 开头）。" +
+              "这与是否联网无关，浏览器在这种模式下<strong>禁止</strong>读取 <code>data/units.json</code>。" +
+              "请改用下方命令启动本地服务后访问 <code>http://127.0.0.1:8765/</code>。";
+          }
+        }
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", showFileHint);
+        } else {
+          showFileHint();
+        }
+      })();
+    </script>
     <script src="assets/js/app.js" type="module"></script>
   </body>
 </html>
