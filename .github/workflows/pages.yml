@@ -1,4 +1,4 @@
-# 发布到 gh-pages，并尝试用 API 自动开启 Pages（无需手改 Settings）。
+# 推送到 gh-pages 分支（Settings → Pages 从 gh-pages / root 发布）
 name: Publish GitHub Pages
 
 on:
@@ -8,8 +8,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  administration: write
 
 jobs:
   publish:
@@ -26,36 +24,3 @@ jobs:
           publish_dir: .
           force_orphan: true
           enable_jekyll: false
-
-  enable-pages:
-    needs: publish
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      administration: write
-      contents: read
-    steps:
-      - name: Configure Pages source (gh-pages / root)
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const { owner, repo } = context.repo;
-            const source = { branch: 'gh-pages', path: '/' };
-            try {
-              await github.rest.repos.createPagesSite({
-                owner,
-                repo,
-                build_type: 'legacy',
-                source,
-              });
-              core.info('Created GitHub Pages site.');
-            } catch (error) {
-              if (error.status !== 409) throw error;
-              await github.rest.repos.updateInformationAboutPagesSite({
-                owner,
-                repo,
-                build_type: 'legacy',
-                source,
-              });
-              core.info('Updated GitHub Pages site.');
-            }
