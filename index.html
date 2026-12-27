@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="mental">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>心灵终结单位图鉴 · Mental Omega</title>
+    <link rel="icon" href="assets/img/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Orbitron:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app" class="app hidden">
+      <header class="topbar">
+        <div class="brand">
+          <img
+            class="brand-logo"
+            src="assets/img/mo3logo.png"
+            width="220"
+            height="48"
+            alt="Mental Omega 心灵终结"
+          />
+          <div>
+            <h1>单位图鉴</h1>
+            <p class="meta" id="data-meta">加载中…</p>
+          </div>
+        </div>
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="search"
+            placeholder="搜索单位名称、武器、作用…"
+            autocomplete="off"
+          />
+        </div>
+        <div class="topbar-tools">
+          <div class="bgm-control" role="group" aria-label="背景音乐">
+            <button
+              type="button"
+              id="bgm-toggle"
+              class="bgm-toggle"
+              aria-pressed="false"
+              title="播放：THE LAST LINE OF DEFENCE · World Beyond"
+            >
+              <span class="bgm-toggle__icon" aria-hidden="true">♪</span>
+              <span class="bgm-toggle__label">音乐</span>
+            </button>
+            <input
+              type="range"
+              id="bgm-volume"
+              class="bgm-volume"
+              min="0"
+              max="100"
+              value="42"
+              aria-label="音乐音量"
+            />
+          </div>
+          <div class="theme-switch" role="group" aria-label="界面风格">
+            <button type="button" class="theme-switch__btn active" data-theme-set="mental" title="心灵终结">
+              心灵
+            </button>
+            <button type="button" class="theme-switch__btn" data-theme-set="walkernet" title="焚风沃克网">
+              沃克网
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <aside class="filters" id="filters">
+        <section>
+          <h2>阵营</h2>
+          <div class="chip-group" data-filter="faction"></div>
+        </section>
+        <section id="subfaction-section" class="hidden" aria-hidden="true">
+          <h2>子阵营</h2>
+          <div class="chip-group" id="subfaction-chips" data-filter="subfaction"></div>
+        </section>
+        <nav class="faction-legend" id="faction-legend" aria-label="阵营与缩写对照"></nav>
+        <section>
+          <h2>种类</h2>
+          <div class="chip-group" id="kind-chips"></div>
+        </section>
+        <section id="building-type-section" class="hidden" aria-hidden="true">
+          <h2>建筑分类</h2>
+          <div class="chip-group chip-group--nested" id="building-type-chips"></div>
+        </section>
+        <section id="combat-branch-section" class="hidden" aria-hidden="true">
+          <h2>作战分类</h2>
+          <div class="chip-group chip-group--nested" id="combat-branch-chips"></div>
+        </section>
+        <section id="combat-role-section" class="hidden" aria-hidden="true">
+          <h2 id="combat-role-heading">陆军分类</h2>
+          <div class="chip-group chip-group--nested" id="combat-role-chips"></div>
+        </section>
+        <section>
+          <h2>科技等级</h2>
+          <div class="chip-group" data-filter="tier"></div>
+        </section>
+        <section>
+          <h2>排序</h2>
+          <select id="sort">
+            <option value="name">名称</option>
+            <option value="cost-asc">造价 ↑</option>
+            <option value="cost-desc">造价 ↓</option>
+            <option value="hp-desc">耐久 ↓</option>
+          </select>
+        </section>
+        <p class="source">
+          数据来自
+          <a href="https://mentalomega.com/ch/" target="_blank" rel="noopener"
+            >mentalomega.com 官网</a
+          >
+          ，仅供学习交流。
+        </p>
+      </aside>
+
+      <main class="main">
+        <p class="result-count" id="result-count"></p>
+        <div class="grid" id="unit-grid"></div>
+        <p class="empty hidden" id="empty">没有匹配的单位，试试调整筛选条件。</p>
+      </main>
+
+      <footer class="volk-status" id="volk-status" aria-hidden="true">
+        <span class="volk-status__led" aria-hidden="true"></span>
+        <span class="volk-status__label" id="volk-status-text">READY</span>
+        <span class="volk-status__dim" id="volk-status-meta">LOAD_UNIT_DB</span>
+        <span class="volk-status__spacer"></span>
+        <span class="volk-status__dim" id="volk-filtered">FILTER:ALL</span>
+        <span class="volk-status__dim volk-status__clock" id="volk-clock">00:00:00</span>
+      </footer>
+
+      <dialog id="detail-dialog" class="detail-dialog">
+        <article id="detail-panel">
+          <div class="detail-flag-bg" id="detail-flag-bg" aria-hidden="true"></div>
+          <div class="detail-flag-shade" aria-hidden="true"></div>
+          <button type="button" class="dialog-close" id="dialog-close" aria-label="关闭">×</button>
+          <header class="detail-head">
+            <div class="detail-visual">
+              <img id="detail-image" class="detail-image hidden" alt="" loading="lazy" />
+              <img id="detail-cameo" class="detail-cameo hidden" alt="" loading="lazy" />
+            </div>
+            <div class="detail-titles">
+              <span class="faction-badge" id="detail-faction"></span>
+              <h2 id="detail-name"></h2>
+              <p class="detail-sub" id="detail-sub"></p>
+            </div>
+          </header>
+          <dl class="stat-grid" id="detail-stats"></dl>
+          <section class="detail-section">
+            <h3>背景</h3>
+            <p id="detail-desc"></p>
+          </section>
+          <section class="detail-section" id="traits-section">
+            <h3>附加信息</h3>
+            <ul id="detail-traits"></ul>
+          </section>
+        </article>
+      </dialog>
+    </div>
+
+    <div id="boot-error" class="boot-error hidden">
+      <h2>无法加载图鉴数据</h2>
+      <p id="boot-error-hint">
+        这不是「没网」：浏览器<strong>不允许</strong>用双击文件的方式读取本地的
+        <code>data/units.json</code>，必须先在本机开一个很小的 HTTP 服务。
+      </p>
+      <p>在项目文件夹执行（任选一）：</p>
+      <pre><code>./scripts/serve.sh</code></pre>
+      <pre><code>cd "/home/hmx/桌面/心灵终结" && python3 -m http.server 8765 --bind 127.0.0.1</code></pre>
+      <p>然后用浏览器打开（不要用 file://）：<code>http://127.0.0.1:8765/</code></p>
+      <p class="boot-error-alt">
+        有互联网时也可直接用在线版：
+        <a href="https://87475523.github.io/mental-omega/">github.io 图鉴</a>
+      </p>
+    </div>
+
+    <audio id="bgm-audio" preload="metadata"></audio>
+
+    <script>
+      (function () {
+        if (location.protocol !== "file:") return;
+        function showFileHint() {
+          var app = document.getElementById("app");
+          var err = document.getElementById("boot-error");
+          var hint = document.getElementById("boot-error-hint");
+          if (app) app.classList.add("hidden");
+          if (err) err.classList.remove("hidden");
+          if (hint) {
+            hint.innerHTML =
+              "你正在用<strong>直接打开文件</strong>的方式浏览（地址栏以 <code>file://</code> 开头）。" +
+              "这与是否联网无关，浏览器在这种模式下<strong>禁止</strong>读取 <code>data/units.json</code>。" +
+              "请改用下方命令启动本地服务后访问 <code>http://127.0.0.1:8765/</code>。";
+          }
+        }
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", showFileHint);
+        } else {
+          showFileHint();
+        }
+      })();
+    </script>
+    <script src="assets/js/app.js" type="module"></script>
+  </body>
+</html>
